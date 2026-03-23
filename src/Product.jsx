@@ -1,5 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
+<<<<<<< HEAD
 import { HiHeart, HiStar } from 'react-icons/hi';
 
 
@@ -43,6 +44,20 @@ function Product({ title, price, category, thumbnail, image, id, onToggleWishlis
     <div className="font-bold text-teal-600 text-lg mb-3">Rs.{price}</div>
     <Link className="bg-teal-600 rounded-md text-white p-2 w-full block text-center hover:bg-teal-700 transition-colors font-semibold text-xs sm:text-sm" to={"/products/" + id}> View Detail </Link>
   </div>
+=======
+
+
+function Product({ title, price, category, thumbnail, id,} ) {
+  return(
+<div className="w-60">
+  <div className="w-full h-60">
+  <img className="w-full h-full object-cover" src = {thumbnail} />
+    </div>
+  <div className="text-gray-500">{category}</div>
+  <div className="font-bold">{title}</div>
+  <div className="font-bold mb-2">Rs.{price}</div>
+  <Link className="bg-blue-500 rounded-md text-white p-2" to={"/products/" + id}> View Detail </Link>
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 </div>
 );
 }

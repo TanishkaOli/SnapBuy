@@ -1,4 +1,5 @@
 import axios from "axios";
+<<<<<<< HEAD
 import { getAllProducts, getProductById } from './productsData';
 
 // Use local enhanced products data first, fallback to API
@@ -87,4 +88,19 @@ export function getProductList() {
     }
   });
 }
+=======
+
+export function getProductData(id) {
+    return axios.get(" https://dummyjson.com/products/" + id).then(function (response) {
+      return response.data;
+    });
+
+}
+
+export function getProductList() {
+return axios.get(" https://dummyjson.com/products").then(function (response) {
+  return response.data.products;
+});
+  }
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
   

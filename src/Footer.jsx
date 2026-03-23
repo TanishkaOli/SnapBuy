@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState } from 'react';
 import { HiMail, HiPhone, HiLocationMarker, HiChevronDown } from 'react-icons/hi';
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
@@ -206,6 +207,18 @@ function Footer() {
       </div>
     </footer>
   );
+=======
+import React from 'react';
+
+function Footer() {
+  return(
+    <div className="bg-gray-800  text-sm text-white mt-5 flex p-5">
+      <h2>Copyright@2022</h2>
+      <h2>|||Powered by CodeYogi</h2>
+    </div>
+  );
+  
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 }
 
 export default Footer;

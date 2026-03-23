@@ -3,6 +3,7 @@ import ProductList from './ProductList';
 import { getProductList } from './api';
 import NoMatching from './NoMatching'; 
 import Loading from './Loading';
+<<<<<<< HEAD
 import HeroBanner from './HeroBanner';
 import SkeletonLoader from './SkeletonLoader';
 import { useSearchParams } from 'react-router-dom';
@@ -17,6 +18,15 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
   const [priceRange, setPriceRange] = useState([0, 1000]);
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || "all");
   const [categories, setCategories] = useState([]);
+=======
+
+function ProductListPage() {
+  const [productList , setProductList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("default");
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 
   useEffect(
     function () {
@@ -24,9 +34,12 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
 
       xyz.then(function (products) {
         setProductList(products);
+<<<<<<< HEAD
         // Extract unique categories
         const uniqueCategories = [...new Set(products.map(p => p.category))];
         setCategories(uniqueCategories);
+=======
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
         setLoading(false);
         return products[0];
        });
@@ -34,6 +47,7 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
     []
   );
 
+<<<<<<< HEAD
   // Update filters when URL params change
   useEffect(() => {
     const searchQuery = searchParams.get('search');
@@ -52,12 +66,15 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
     }
   }, [searchParams]);
 
+=======
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 
   
  let data = productList.filter(function (item) {
         
       const lowerCaseTitle = item.title.toLowerCase();
       const lowerCaseQuery = query.toLowerCase();
+<<<<<<< HEAD
       
       // Search filter
       const matchesSearch = lowerCaseTitle.indexOf(lowerCaseQuery) != -1;
@@ -69,6 +86,11 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
       const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
       
       return matchesSearch && matchesPrice && matchesCategory;
+=======
+         
+      return lowerCaseTitle.indexOf(lowerCaseQuery) != -1; 
+      
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
     });
 
     if (sort == "price") {
@@ -94,6 +116,7 @@ function ProductListPage({ onToggleWishlist, wishlist, handleAddToCart }) {
       setSort(event.target.value);
   }
 
+<<<<<<< HEAD
   function handlePriceChange(newValue) {
     setPriceRange(newValue);
   }
@@ -111,10 +134,15 @@ if (loading) {
       </div>
     </div>
   );
+=======
+if (loading) {
+  return <Loading />;
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 }
   
   return ( 
     
+<<<<<<< HEAD
     <div className="max-w-7xl mx-auto p-3 sm:p-4 md:p-6">
       {/* Hero Banner */}
       <HeroBanner />
@@ -223,10 +251,48 @@ if (loading) {
           {data.length == 0 && <NoMatching />}
         </div>
       </div>
+=======
+    <div className="p-2 max-w-6xl mx-auto bg-white px-9 py-12.5 my-16 ">
+              <input className="bg-gray-200"
+              value = {query}
+              placeholder="search" 
+              className="border border-gray-700 rounded-md mb-5 "
+              onChange = {handleQueryChange}
+              />
+
+            <select onChange={handleSortChange} 
+            className="mb-5 bg-gray-200 rounded-md mr-2"
+             value = {sort}
+            >
+            
+            <option value="default">DEFAULT SORTING</option>
+            <option value="name">Sort By Name</option>
+            <option value="price">Sort by Price Low to High</option>
+            <option value="hprice">Sort by Price High to Low</option>
+            
+          </select>
+          
+
+
+        {data.length > 0 && <ProductList products = {data} />}
+        {data.length == 0 && <NoMatching />}
+
+    
+        
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 
     </div>
    
     );
+<<<<<<< HEAD
 }
+=======
+} 
+
+   
+    
+
+  
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 
 export default ProductListPage;

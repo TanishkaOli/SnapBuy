@@ -1,5 +1,6 @@
 @tailwind base;
 @tailwind components;
+<<<<<<< HEAD
 @tailwind utilities;
 
 /* Custom Animations */
@@ -135,3 +136,6 @@
     @apply skeleton w-full h-48;
   }
 }
+=======
+@tailwind utilities;
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8

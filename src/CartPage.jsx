@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, {useEffect, useState} from "react";
 import {getProductData} from "./api";
 import { Link } from 'react-router-dom';
@@ -103,6 +104,28 @@ function CartPage({cart, onRemoveFromCart}) {
 
     </div>
   );
+=======
+import React, {useEffect} from "react";
+import {getProductData} from "./api";
+
+
+function CartPage({cart}) {
+  const [products, setProducts] = useState([]);
+  const productIds = Object.keys(cart);
+  console.log("product ids",productIds);
+
+  useEffect (function () {
+    for(let i = 0;i< productIds.length;i++) {
+      getProductData(productIds[i]).then(function(product) {
+        console.log("Product",product);
+        setProducts([...products,product]);
+      });
+    }
+  },[]);
+    
+  return <div>{products.map(function(p){return <div key={p.id}>{p.name}</div>})}</div>
+  
+>>>>>>> 5e98a3403c7f2c075420034e796c1d0b093554c8
 }
 
 export default CartPage;
